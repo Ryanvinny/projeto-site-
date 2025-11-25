@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja de Carros</title>
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- CSS extra para centralizar o banner -->
+  <style>
+    .banner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;  /* centraliza na vertical */
+      align-items: center;      /* centraliza na horizontal */
+      text-align: center;
+      height: 10vh;            /* ocupa toda a altura da tela */
+      background: linear-gradient(135deg, #0f1724, #1a2740);
+      color: white;
+    }
+
+    .banner h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .banner p {
+      font-size: 1.2rem;
+      color: #cfd6e0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚘 Loja de Carros</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="#estoque">Estoque</a></li>
+        <li><a href="../pages/contato.html">Contato</a></li>
+        <li><a href="../pages/sobre.html">Sobre Nós</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Seção inicial centralizada -->
+  <section id="home" class="banner">
+    <h2>Bem-vindo à melhor loja de carros!</h2>
+    <p>Encontre o carro dos seus sonhos com segurança e confiança.</p>
+  </section>
+
+  <section id="estoque">
+    <h2>Nosso Estoque</h2>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <label for="modelo">Modelo:</label>
+      <input type="text" id="modelo" placeholder="Digite o modelo">
+
+      <label for="preco">Preço máximo:</label>
+      <input type="number" id="preco" placeholder="Ex: 60000">
+
+      <button onclick="filtrar()">Filtrar</button>
+      <button onclick="resetar()">Resetar</button>
+    </div>
+
+    <!-- Lista de carros -->
+    <div class="carros" id="listaCarros">
+      <div class="carro" data-modelo="Modelo A" data-preco="96.954">
+        <img src="../images/Onix.png" alt="Onix">
+        <h3>Onix</h3>
+        <p>R$ 96.954</p>
+        <button onclick="window.location.href='descrição.html?carro=Onix'">Comprar</button>
+      </div>
+
+      <div class="carro" data-modelo="Modelo B" data-preco="208.546">
+        <img src="../images/Golf GTI.png" alt="Golf GTI">
+        <h3>Golf GTI</h3>
+        <p>R$ 208.546</p>
+        <button onclick="window.location.href='descrição.html?carro=Golf GTI'">Comprar</button>
+        
+      </div>
+
+      <div class="carro" data-modelo="Acura MDX" data-preco="120.000">
+        <img src="../images/Acura MDX.png" alt="Acura MDX">
+        <h3>Acura MDX X</h3>
+        <p>R$ 120.000</p>
+        <button onclick="window.location.href='descrição.html?carro=Acura MDX'">Comprar</button>
+      </div>
+
+      <div class="carro" data-modelo="Aston Martin" data-preco="500.000">
+        <img src="../images/Jaguar.png" alt="Aston Martin">
+        <h3>Aston Martin</h3>
+        <p>R$ 500.000</p>
+        <button onclick="window.location.href='descrição.html?carro=Aston Martin'">Comprar</button>
+      </div>
+
+      <div class="carro" data-modelo="Porsche 911" data-preco="1.00000">
+        <img src="../images/Porsche.png" alt="Porsche 911">
+        <h3>Porsche 911</h3>
+        <p>R$ 1.00000</p>
+        <button onclick="window.location.href='descrição.html?carro=Porsche 911'">Comprar</button>
+      </div>
+
+      <div class="carro" data-modelo="Lamborghini Urus" data-preco="5.00000">
+        <img src="../images/Lamborghini Urus.png" alt="Lamborghini Urus">
+        <h3>Lamborghini Urus</h3>
+        <p>R$ 5.00000</p>
+        <button onclick="window.location.href='descrição.html?carro=Lamborghini Urus'">Comprar</button>
+      </div>
+
+      <div class="carro" data-modelo="Ferrari" data-preco="7.00000">
+        <img src="../images/ferrari-purosangue.png" alt="Ferrari Purosangue">
+        <h3>Ferrari Purosangue</h3>
+        <p>R$ 7.00000</p>
+        <button onclick="window.location.href='descrição.html?carro=Ferrari'">Comprar</button>
+      </div>
+
+      <div class="carro" data-modelo="Mclaren-Senna" data-preco="12.00000">
+        <img src="../images/Mclaren-Senna.png" alt="Mclaren-Senna">
+        <h3>Mclaren-Senna</h3>
+        <p>R$ 12.00000</p>
+        <button onclick="window.location.href='descrição.html?carro=Mclaren-Senna'">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <p>© 2025 Loja de Carros - Todos os direitos reservados</p>
+  

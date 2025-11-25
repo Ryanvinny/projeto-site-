@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Carro</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Centraliza conteúdo */
+    .detalhes-carro {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #0b1220;
+      padding: 25px;
+      border-radius: 15px;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .detalhes-carro h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #6b8bff, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .detalhes-carro img {
+      display: block;
+      margin: 0 auto 20px auto;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .preco {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #ff6b6b;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #0f1724;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table th,
+    table td {
+      padding: 12px;
+      text-align: left;
+    }
+
+    table th {
+      background: #081225;
+      color: #fff;
+    }
+
+    table tr:nth-child(even) {
+      background: #0b1220;
+    }
+
+    table tr:nth-child(odd) {
+      background: #141c2a;
+    }
+
+    .btn-entrar {
+      display: block;
+      width: 220px;
+      margin: 0 auto;
+      padding: 12px 0;
+      text-align: center;
+      background: linear-gradient(90deg, #6b8bff, #ff6b6b);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-entrar:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🚘 Loja de Carros</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="principal.html">Estoque</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="detalhes-carro">
+    <h2 id="carroNome">Carro</h2>
+    <img id="carroImg" src="" alt="Carro">
+    <p class="preco" id="carroPreco"></p>
+
+    <table id="tabelaEspecificacoes">
+      <thead>
+        <tr>
+          <th>Especificação</th>
+          <th>Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Preenchido pelo JS -->
+      </tbody>
+    </table>
+
+    <a class="btn-entrar" href="principal.html">Voltar ao Estoque</a>
+    <a class="btn-início" href="./principal.html">Voltar ao btn-início</a>
+  </section>
+
+  <script>
+    const carros = {
+      "Onix": { preco: "R$ 96.954", img: "../images/Onix.png", especificacoes: { "Motor": "1.0 3 cilindros", "Portas": "4", "Consumo médio": "14 km/l", "Ar-condicionado": "Sim", "Direção": "Hidráulica" } },
+      "Golf GTI": { preco: "R$ 208.546", img: "../images/Golf GTI.png", especificacoes: { "Motor": "2.0 Turbo", "Portas": "4", "Bancos": "Couro", "Câmbio": "Automático", "Velocidade máxima": "240 km/h" } },
+      "Acura MDX": { preco: "R$ 120.000", img: "../images/Acura MDX.png", especificacoes: { "Motor": "3.5 V6", "Portas": "4", "Assentos": "7 lugares", "Tração": "4x4", "Ar-condicionado": "Digital", "Airbags": "Frontais e laterais" } },
+      "Aston Martin": { preco: "R$ 500.000", img: "../images/Jaguar.png", especificacoes: { "Motor": "V12", "Portas": "2", "Câmbio": "Automático", "Bancos": "Couro", "Velocidade máxima": "320 km/h" } },
+      "Porsche 911": { preco: "R$ 1.000.000", img: "../images/Porsche.png", especificacoes: { "Motor": "3.0 6 cilindros", "Portas": "2", "Bancos": "Couro", "Ar-condicionado": "Sim", "Velocidade máxima": "330 km/h" } },
+      "Lamborghini Urus": { preco: "R$ 5.000.000", img: "../images/Lamborghini Urus.png", especificacoes: { "Motor": "V8", "Portas": "4", "Tração": "4x4", "Bancos": "Couro", "Velocidade máxima": "305 km/h" } },
+      "Ferrari": { preco: "R$ 7.000.000", img: "../images/ferrari-purosangue.png", especificacoes: { "Motor": "V8", "Portas": "2", "Câmbio": "Automático", "Bancos": "Couro", "Velocidade máxima": "340 km/h" } },
+      "Mclaren-Senna": { preco: "R$ 12.000.000", img: "../images/Mclaren-Senna.png", especificacoes: { "Motor": "V8", "Portas": "2", "Bancos": "Couro", "Velocidade máxima": "350 km/h", "Edição": "Limitada" } }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const carroSelecionado = urlParams.get("carro");
+
+    if (carros[carroSelecionado]) {
+      const carro = carros[carroSelecionado];
+      document.getElementById("carroNome").innerText = carroSelecionado;
+      document.getElementById("carroPreco").innerText = carro.preco;
+      document.getElementById("carroImg").src = carro.img;
+      document.getElementById("carroImg").alt = carroSelecionado;
+
+      const tbody = document.querySelector("#tabelaEspecificacoes tbody");
+      tbody.innerHTML = "";
+      for (const chave in carro.especificacoes) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${chave}</td><td>${carro.especificacoes[chave]}</td>`;
+        tbody.appendChild(tr);
+      }
+    } else {
+      document.getElementById("carroNome").innerText = "Carro não encontrado";
+      document.getElementById("carroPreco").innerText = "";
+      document.getElementById("carroImg").style.display = "none";
+      document.querySelector("#tabelaEspecificacoes tbody").innerHTML = "";
+    }
+  </script>
+</body>
+
+</html>
